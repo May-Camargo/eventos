@@ -89,16 +89,16 @@ $eventos = $eventoModel->buscarTodos();
                 </tr>
 
                 <form method="POST" style="display: inline;" onsubmit="return confirm('Editar?')">
-                                <input type="hidden" name="action" value="editar_participante">
+                                <input type="hidden" name="action" value="editar_evento">
                                 <input type="hidden" name="id" value="<?= $id ?>">
                                 <button type="submit" >✏️</button>
                             </form>
                             
                             <form method="POST" style="display: inline;" onsubmit="return confirm('Excluir?')">
-                                <input type="hidden" name="action" value="excluir_participante">
+                                <input type="hidden" name="action" value="excluir_evento">
                                 <input type="hidden" name="id" value="<?= $id ?>">
                                 <button type="submit" >🗑️</button>
-                                
+
             <?php endforeach; ?>
         </table>
     <?php else: ?>

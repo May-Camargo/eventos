@@ -13,4 +13,8 @@ if(isset($_GET['id'])){
 } else {
     header('Location: ../../index.php');
 }
+if ($_POST['action'] == 'excluir_participante') {
+    // código de exclusão
+}
+
 ?>
