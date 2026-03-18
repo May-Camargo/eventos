@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastrar Usuário</title>
+    <title>Cadastrar Inscricao</title>
 </head>
 <body>
     <form method="post">
@@ -13,8 +13,8 @@
        <label for="email">Email:</label>
        <input type="email" name="email" required><br> 
        
-       <label for="senha">Senha:</label>
-       <input type="password" name="senha" required><br> 
+       <label for="telefone">Telefone:</label>
+       <input type="text" name="telefone" required><br> 
 
        <input type="submit">
     </form>
@@ -23,17 +23,19 @@
 
 <?php
 
-require_once "C:/xampp/htdocs/mvc/DB/Database.php";
-require_once "C:/xampp/htdocs/mvc/Controller/UsuarioController.php";
+require_once "C:/Turma2/xampp/htdocs/evento/db/database.php";
+require_once "C:/Turma2/xampp/htdocs/evento/Controllers/InscricaoController.php";
 
-$UsuarioController = new UsuarioController($pdo);
+
+
+$InscricaoController = new InscricaoController($pdo);
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nome = $_POST['nome'];
     $email = $_POST['email'];
-    $senha = $_POST['senha'];
+    $telefone = $_POST['telefone'];
 
-    $UsuarioController->cadastrar($nome, $email, $senha);
+    $InscricaoController->cadastrar($nome, $email, $telefone);
     header('Location: ../../index.php');
 }
 

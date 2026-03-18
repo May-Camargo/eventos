@@ -1,31 +1,32 @@
 <?php
 
-require_once "C:/xampp/htdocs/mvc/DB/Database.php";
-require_once "C:/xampp/htdocs/mvc/Controller/UsuarioController.php";
+require_once "C:/Turma2/xampp/htdocs/evento/db/database.php";
+require_once "C:/Turma2/xampp/htdocs/evento/Controllers/InscricaoController.php";
 
-$UsuarioController = new UsuarioController($pdo);
+
+$InscricaoController = new InscricaoController($pdo);
 
 if(isset($_GET['id'])){
     $id = $_GET['id'];
-    $usuario = $UsuarioController->buscarUsuario($id);
+    $inscricao = $InscricaoController->buscarInscricao($id);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Usuário</title>
+    <title>Editar Inscricao</title>
 </head>
 <body>
     <form method="post">
        <label for="nome">Nome:</label>
-       <input type="text" name="nome" value="<?=$usuario['nome'];?>" required><br> 
+       <input type="text" name="nome" value="<?=$inscricao['nome'];?>" required><br> 
        
        <label for="email">Email:</label>
-       <input type="email" name="email" value="<?=$usuario['email'];?>" required><br> 
+       <input type="email" name="email" value="<?=$inscricao['email'];?>" required><br> 
        
-       <label for="senha">Senha:</label>
-       <input type="password" name="senha" value="<?=$usuario['senha'];?>" required><br> 
+       <label for="telefone">Telefone:</label>
+       <input type="text" name="telefone" value="<?=$inscricao['telefone'];?>" required><br> 
 
        <input type="submit">
     </form>
@@ -39,9 +40,9 @@ if(isset($_GET['id'])){
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nome = $_POST['nome'];
     $email = $_POST['email'];
-    $senha = $_POST['senha'];
+    $telefone = $_POST['telefone'];
 
-    $UsuarioController->editar($nome, $email, $senha, $id);
+    $InscricaoController->editar($nome, $email, $telefone, $id);
 
     header('Location: ../../index.php');
 }

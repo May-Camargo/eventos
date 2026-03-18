@@ -1,5 +1,5 @@
 <?php
-require_once "C:\Turma2\xampp\htdocs\eventos\Models\Participante.php";
+require_once "C:/Turma2/xampp/htdocs/evento/Models/Participante.php";
 class ParticipanteController {
     private $participanteModel;
    
@@ -9,7 +9,7 @@ class ParticipanteController {
     }
     public function listar() {
         $participantes = $this->participanteModel->buscarTodos();
-        include_once "C:\Turma2\xampp\htdocs\eventos\Views\Participante\listar.php";
+        include_once "C:/Turma2/xampp/htdocs/evento/Views/participante/listar.php";
         return;
     }
 
@@ -18,12 +18,12 @@ class ParticipanteController {
         return $participante;
     }
 
-    public function cadastrar($nome, $email, $senha){
-        $this->participanteModel->cadastrar($nome, $email, $senha);
+    public function cadastrar($nome, $idade, $email, $senha){
+        $this->participanteModel->cadastrar($nome, $idade, $email, $senha);
     }
-    
-    public function editar($nome,$email, $senha, $id){
-        $this->participanteModel->editar($nome, $email, $senha, $id);
+
+    public function editar($nome, $idade, $email, $senha, $id){
+        $this->participanteModel->editar($nome, $idade, $email, $senha, $id);
 
     }
 

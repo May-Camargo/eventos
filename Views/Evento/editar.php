@@ -1,31 +1,41 @@
 <?php
 
-require_once "C:/xampp/htdocs/mvc/DB/Database.php";
-require_once "C:/xampp/htdocs/mvc/Controller/UsuarioController.php";
+require_once "C:/Turma2/xampp/htdocs/evento/db/database.php";
+require_once "C:/Turma2/xampp/htdocs/evento/Controllers/EventoController.php";
 
-$UsuarioController = new UsuarioController($pdo);
+
+$EventoController = new EventoController($pdo);
 
 if(isset($_GET['id'])){
     $id = $_GET['id'];
-    $usuario = $UsuarioController->buscarUsuario($id);
+    $evento = $EventoController->buscarEvento($id);
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Usuário</title>
+    <title>Editar Evento</title>
 </head>
 <body>
     <form method="post">
        <label for="nome">Nome:</label>
-       <input type="text" name="nome" value="<?=$usuario['nome'];?>" required><br> 
+       <input type="text" name="nome" value="<?=$evento['nome'];?>" required><br> 
        
-       <label for="email">Email:</label>
-       <input type="email" name="email" value="<?=$usuario['email'];?>" required><br> 
+       <label for="descricao">Descrição:</label>
+       <input type="text" name="descricao" value="<?=$evento['descricao'];?>" required><br> 
        
-       <label for="senha">Senha:</label>
-       <input type="password" name="senha" value="<?=$usuario['senha'];?>" required><br> 
+       <label for="data">Data:</label>
+       <input type="date" name="data" value="<?=$evento['data'];?>" required><br> 
+
+       <label for="horario">Horário:</label>
+       <input type="time" name="horario" value="<?=$evento['horario'];?>" required><br> 
+
+       <label for="local">Local:</label>
+       <input type="text" name="local" value="<?=$evento['local'];?>" required><br> 
+       
+       <label for="maxparticipante">Máximo de Participantes:</label>
+       <input type="number" name="maxparticipante" value="<?=$evento['maxparticipante'];?>" required><br> 
 
        <input type="submit">
     </form>
@@ -38,10 +48,13 @@ if(isset($_GET['id'])){
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nome = $_POST['nome'];
-    $email = $_POST['email'];
-    $senha = $_POST['senha'];
+    $descricao = $_POST['descricao'];
+    $data = $_POST['data'];
+    $horario = $_POST['horario'];
+    $local = $_POST['local'];
+    $maxparticipante = $_POST['maxparticipante'];
 
-    $UsuarioController->editar($nome, $email, $senha, $id);
+    $EventoController->editar($nome, $descricao, $data, $horario, $local, $maxparticipante, $id);
 
     header('Location: ../../index.php');
 }

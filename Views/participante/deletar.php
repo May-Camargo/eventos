@@ -1,13 +1,14 @@
 <?php
 
-require_once "C:/xampp/htdocs/mvc/DB/Database.php";
-require_once "C:/xampp/htdocs/mvc/Controller/UsuarioController.php";
+require_once "C:/Turma2/xampp/htdocs/evento/db/database.php";
+require_once "C:/Turma2/xampp/htdocs/evento/Controllers/ParticipanteController.php";
 
-$UsuarioController = new UsuarioController($pdo);
+
+$ParticipanteController = new ParticipanteController($pdo);
 
 if(isset($_GET['id'])){
     $id = $_GET['id'];
-    $usuario = $UsuarioController->deletar($id);
+    $participante = $ParticipanteController->deletar($id);
     header('Location: ../../index.php');
 } else {
     header('Location: ../../index.php');
