@@ -6,12 +6,12 @@ require_once "C:/Turma2/xampp/htdocs/evento/Controllers/ParticipanteController.p
 
 $ParticipanteController = new ParticipanteController($pdo);
 
-if(isset($_GET['id'])){
-    $id = $_GET['id'];
+if(isset($_POST['id'])){
+    $id = $_POST['id'];
     $participante = $ParticipanteController->deletar($id);
-    header('Location: ../../index.php');
+    header('Location: ../../public/index.php');
 } else {
-    header('Location: ../../index.php');
+    header('Location: ../../public/index.php');
 }
 if ($_POST['action'] == 'excluir_participante') {
     // código de exclusão

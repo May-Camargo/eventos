@@ -59,7 +59,8 @@ CREATE TABLE `participantes` (
 CREATE TABLE `participantesevento` (
   `id_registro` int(11) NOT NULL,
   `id_part` int(11) NOT NULL,
-  `id_evento` int(11) NOT NULL
+  `id_evento` int(11) NOT NULL,
+  UNIQUE KEY `participante_evento` (`id_part`,`id_evento`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --

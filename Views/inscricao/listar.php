@@ -15,7 +15,7 @@ foreach ($inscricoes as $inscricao) {
     echo "<tr>";
     echo "<td>{$id}</td>";
     echo "<td>{$inscricao['nome']}</td>";
-    echo "<td>{$inscricao['email']}</td>";
+    echo "<td>{$inscricao['evento']}</td>";
     echo "<td>
                 <a href='View/Inscricao/editar.php?id={$id}'>Editar</a> |
                 <a href='View/Inscricao/deletar.php?id={$id}' onclick=\"return confirm('Tem certeza que deseja excluir esta inscrição?')\">Deletar</a>

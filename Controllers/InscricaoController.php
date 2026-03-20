@@ -18,12 +18,12 @@ class InscricaoController {
         return $incricao;
     }
 
-    public function cadastrar($nome, $email, $telefone){
-        $this->incricaoModel->cadastrar($nome, $email, $telefone);
-    }
+    public function cadastrar($nome, $evento){
+        $this->incricaoModel->cadastrar($nome, $evento);
+        }
 
-    public function editar($nome, $email, $telefone, $id){
-        $this->incricaoModel->editar($nome, $email, $telefone, $id);
+    public function editar($nome, $evento, $id){
+        $this->incricaoModel->editar($nome, $evento, $id);
 
     }
 

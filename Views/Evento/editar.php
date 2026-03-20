@@ -6,9 +6,42 @@ require_once "C:/Turma2/xampp/htdocs/evento/Controllers/EventoController.php";
 
 $EventoController = new EventoController($pdo);
 
-if(isset($_GET['id'])){
-    $id = $_GET['id'];
-    $evento = $EventoController->buscarEvento($id);
+
+
+
+
+
+
+
+
+$id = $_POST['id'] ?? $_GET['id'] ?? null;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST'
+    && isset($_POST['nome'], $_POST['descricao'], $_POST['data'], $_POST['horario'], $_POST['local'], $_POST['maxparticipantes'])
+    && $id !== null) {
+    $nome = trim($_POST['nome']);
+    $descricao = trim($_POST['descricao']);
+    $data = trim($_POST['data']);
+    $horario = trim($_POST['horario']);
+    $local = trim($_POST['local']);
+    $maxparticipantes = (int) $_POST['maxparticipantes'];
+
+    $EventoController->editar($nome, $descricao, $data, $horario, $local, $maxparticipantes, $id);
+
+    header('Location: ../../public/pagevento.php');
+    exit;
+}
+
+if ($id === null) {
+    header('Location: ../../public/pagevento.php');
+    exit;
+}
+
+$evento = $EventoController->buscarEvento($id);
+if (!$evento) {
+    header('Location: ../../public/pagevento.php');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
@@ -19,47 +52,34 @@ if(isset($_GET['id'])){
 </head>
 <body>
     <form method="post">
+       <input type="hidden" name="id" value="<?= $evento['id']; ?>">
        <label for="nome">Nome:</label>
-       <input type="text" name="nome" value="<?=$evento['nome'];?>" required><br> 
+       <input type="text" name="nome" value="<?= htmlspecialchars($evento['nome']); ?>" required><br> 
        
        <label for="descricao">Descrição:</label>
-       <input type="text" name="descricao" value="<?=$evento['descricao'];?>" required><br> 
+       <input type="text" name="descricao" value="<?= htmlspecialchars($evento['descricao']); ?>" required><br> 
        
        <label for="data">Data:</label>
-       <input type="date" name="data" value="<?=$evento['data'];?>" required><br> 
+       <input type="date" name="data" value="<?= htmlspecialchars($evento['data']); ?>" required><br> 
 
        <label for="horario">Horário:</label>
-       <input type="time" name="horario" value="<?=$evento['horario'];?>" required><br> 
+       <input type="time" name="horario" value="<?= htmlspecialchars($evento['horario']); ?>" required><br> 
 
        <label for="local">Local:</label>
-       <input type="text" name="local" value="<?=$evento['local'];?>" required><br> 
+       <input type="text" name="local" value="<?= htmlspecialchars($evento['local']); ?>" required><br> 
        
-       <label for="maxparticipante">Máximo de Participantes:</label>
-       <input type="number" name="maxparticipante" value="<?=$evento['maxparticipante'];?>" required><br> 
+       <label for="maxparticipantes">Máximo de Participantes:</label>
+       <input type="number" name="maxparticipantes" value="<?= (int) $evento['maxparticipantes']; ?>" required min="0"><br> 
+
+       
 
        <input type="submit">
     </form>
 </body>
 </html>
-<?php
-} else {
-    header('Location: listar.php');
-}
 
-if($_SERVER['REQUEST_METHOD'] == 'POST'){
-    $nome = $_POST['nome'];
-    $descricao = $_POST['descricao'];
-    $data = $_POST['data'];
-    $horario = $_POST['horario'];
-    $local = $_POST['local'];
-    $maxparticipante = $_POST['maxparticipante'];
 
-    $EventoController->editar($nome, $descricao, $data, $horario, $local, $maxparticipante, $id);
 
-    header('Location: ../../index.php');
-}
-
-?>
 
 
 

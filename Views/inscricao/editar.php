@@ -22,11 +22,9 @@ if(isset($_GET['id'])){
        <label for="nome">Nome:</label>
        <input type="text" name="nome" value="<?=$inscricao['nome'];?>" required><br> 
        
-       <label for="email">Email:</label>
-       <input type="email" name="email" value="<?=$inscricao['email'];?>" required><br> 
+       <label for="evento">Evento:</label>
+       <input type="evento" name="evento" value="<?=$inscricao['evento'];?>" required><br> 
        
-       <label for="telefone">Telefone:</label>
-       <input type="text" name="telefone" value="<?=$inscricao['telefone'];?>" required><br> 
 
        <input type="submit">
     </form>
@@ -39,10 +37,9 @@ if(isset($_GET['id'])){
 
 if($_SERVER['REQUEST_METHOD'] == 'POST'){
     $nome = $_POST['nome'];
-    $email = $_POST['email'];
-    $telefone = $_POST['telefone'];
+    $email = $_POST['evento'];
 
-    $InscricaoController->editar($nome, $email, $telefone, $id);
+    $InscricaoController->editar($nome, $evento, $id);
 
     header('Location: ../../index.php');
 }

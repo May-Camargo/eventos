@@ -27,3 +27,10 @@ CREATE TABLE IF NOT EXISTS inscricoes (
     email VARCHAR(255) NOT NULL,
     telefone VARCHAR(50)
 );
+
+CREATE TABLE IF NOT EXISTS participantesevento (
+    id_registro INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    id_part INT UNSIGNED NOT NULL,
+    id_evento INT UNSIGNED NOT NULL,
+    UNIQUE KEY participante_evento (id_part, id_evento)
+);

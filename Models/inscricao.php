@@ -15,19 +15,18 @@ class InscricaoModel {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function cadastrar($nome, $email, $telefone) {
-        $sql = "INSERT INTO inscricoes (nome, email, telefone) VALUES (:nome, :email, :telefone)";
+    public function cadastrar($nome, $evento) {
+        $sql = "INSERT INTO inscricoes (nome, evento) VALUES (:nome, :evento)";
         $stmt = $this->pdo->prepare($sql);
         return $stmt->execute([
             ':nome' => $nome,
-            ':email' => $email,
-            ':telefone' => $telefone
+            ':evento' => $evento
         ]);
     }
-    public function editar($nome, $email, $telefone, $id) {
-        $sql = "UPDATE inscricoes SET nome=?, email=?, telefone=? WHERE id = ?";
+    public function editar($nome, $evento, $id) {
+        $sql = "UPDATE inscricoes SET nome=?, evento=? WHERE id = ?";
         $stmt = $this->pdo->prepare($sql);
-        return $stmt->execute([$nome, $email, $telefone, $id]);
+        return $stmt->execute([$nome, $evento, $id]);
     }
 
     public function deletar($id) {

@@ -52,10 +52,12 @@ $eventos = $eventoModel->buscarTodos();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Eventos</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
     <nav>
-        <a href="index.php">Cadastrar Participante</a>
+        <a href="juntaos2.php">Cadastrar Junção</a> <br>
+         <a href="index.php">Cadastrar Participante</a> <br><br>
     </nav>
 
     <h1>Eventos</h1>
@@ -77,6 +79,7 @@ $eventos = $eventoModel->buscarTodos();
                 <th>Horário</th>
                 <th>Local</th>
                 <th>Máximo</th>
+                <th>Ações</th>
             </tr>
             <?php foreach ($eventos as $evento): ?>
                 <tr>
@@ -86,19 +89,22 @@ $eventos = $eventoModel->buscarTodos();
                     <td><?= htmlspecialchars($evento['horario']) ?></td>
                     <td><?= htmlspecialchars($evento['local']) ?></td>
                     <td><?= htmlspecialchars($evento['maxparticipantes']) ?></td>
-                </tr>
+                <td>
 
-                <form method="POST" style="display: inline;" onsubmit="return confirm('Editar?')">
+                <form method="POST" action="../Views/Evento/editar.php" style="display: inline;" onsubmit="return confirm('Editar?')">
                                 <input type="hidden" name="action" value="editar_evento">
-                                <input type="hidden" name="id" value="<?= $id ?>">
+                                <input type="hidden" name="id" value="<?= $evento['id'] ?>">
                                 <button type="submit" >✏️</button>
                             </form>
                             
-                            <form method="POST" style="display: inline;" onsubmit="return confirm('Excluir?')">
+                            <form method="POST" action="../Views/Evento/deletar.php" style="display: inline;" onsubmit="return confirm('Excluir?')">
                                 <input type="hidden" name="action" value="excluir_evento">
-                                <input type="hidden" name="id" value="<?= $id ?>">
+                                <input type="hidden" name="id" value="<?= $evento['id'] ?>">
                                 <button type="submit" >🗑️</button>
-
+ 
+                                 </form>
+                </td>
+                </tr>               
             <?php endforeach; ?>
         </table>
     <?php else: ?>

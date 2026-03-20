@@ -1,0 +1,148 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* FUNDO GERAL */
+body {
+    background-color: #fff9db; /* amarelo pastel claro */
+    color: #444;
+    padding: 20px;
+}
+
+/* LINKS */
+a {
+    text-decoration: none;
+    color: #b68900;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #805d00;
+}
+
+/* TÍTULOS */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #b68900;
+}
+
+/* NAV */
+nav {
+    margin-bottom: 20px;
+}
+
+/* FORMULÁRIOS */
+form {
+    background: #fff3b0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border: 1px solid #f4d35e;
+    border-radius: 6px;
+}
+
+/* BOTÕES */
+button {
+    background-color: #f4d35e;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #e6c200;
+}
+
+/* TABELA */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fffdf2;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background-color: #f4d35e;
+    padding: 10px;
+}
+
+td {
+    padding: 10px;
+    text-align: center;
+}
+
+tr:nth-child(even) {
+    background-color: #fff3b0;
+}
+
+/* BLOCO DE PARTICIPANTE */
+.participant-block {
+    border: 1px solid #f4d35e;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    background: #fffdf2;
+}
+
+/* EVENTOS */
+.event-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.event-box {
+    border: 1px solid #f4d35e;
+    border-radius: 10px;
+    padding: 10px;
+    width: 220px;
+    background: #fff3b0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.event-title {
+    font-weight: bold;
+    color: #b68900;
+}
+
+.event-details {
+    font-size: 0.9rem;
+}
+
+/* TEXTO AUXILIAR */
+.helper {
+    font-size: 0.9rem;
+    color: #777;
+    margin-top: 5px;
+}
+
+/* BOTÕES DE AÇÃO */
+.event-box button {
+    margin-top: 5px;
+}
+
+/* MENSAGEM DE ERRO */
+p[style*="color: red"] {
+    background: #ffe5e5;
+    padding: 10px;
+    border-radius: 8px;
+    color: #c0392b !important;
+}
